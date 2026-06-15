@@ -45,3 +45,12 @@ def test_missing_outputs_marked_gracefully(tmp_path):
     assert agents["chen"]["content"] == "לא הופק תוצר"
     assert agents["yuval"]["images"] == []
     assert result["final"]["html"] is None
+
+
+def test_embedded_html_preferred_over_plain(tmp_path):
+    since = time.time()
+    _write(tmp_path / "Output" / "topic.html", b"<p>plain</p>", since + 5)
+    _write(tmp_path / "Output" / "topic-embedded.html", b"<p>embedded</p>", since + 1)
+    result = collect_outputs(tmp_path, since)
+    # embedded is preferred even though the plain file is newer
+    assert result["final"]["html"] == "<p>embedded</p>"
