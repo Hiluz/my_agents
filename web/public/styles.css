@@ -1,0 +1,183 @@
+:root {
+  /* פלטת Binary Code — בדיוק הגוונים מ-yuval/style-guide.md */
+  --black: #000000;
+  --near-black: #1a1a1a;
+  --pink: #e84477;
+  --teal: #3bbfb8;
+  --yellow: #f5c800;
+  --yellow-soft: #f5e070;
+  --cream: #f5f0d0;
+  --gray: #c8c8c8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-block-size: 100vh;
+  background: var(--cream);
+  color: var(--black);
+  font-family: "Arimo", Arial, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* צורות גיאומטריות דקורטיביות — צבע שטוח + מסגרת שחורה עבה, יוצאות חלקית מהקאדר */
+.deco { position: fixed; z-index: 0; border: 4px solid var(--black); }
+.deco-half-circle {
+  inline-size: 160px; block-size: 80px;
+  inset-block-start: -1px; inset-inline-end: 8%;
+  background: var(--pink);
+  border-end-start-radius: 160px; border-end-end-radius: 160px;
+}
+.deco-arc {
+  inline-size: 120px; block-size: 120px;
+  inset-block-end: 6%; inset-inline-start: -40px;
+  background: var(--teal);
+  border-radius: 50%;
+}
+.deco-square {
+  inline-size: 90px; block-size: 90px;
+  inset-block-end: 10%; inset-inline-end: -30px;
+  background: var(--yellow);
+  transform: rotate(12deg);
+}
+@media (max-width: 768px) { .deco { display: none; } }
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  min-block-size: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.screen { inline-size: 100%; max-inline-size: 820px; }
+.hidden { display: none; }
+
+/* מסך קלט — שדה כמו מסך מוניטור רטרו: מסגרת שחורה עבה + צל קשיח 8-bit */
+.topic-form { display: flex; justify-content: center; }
+.topic-input {
+  inline-size: 100%;
+  max-inline-size: 560px;
+  padding-block: 1.1rem;
+  padding-inline: 1.25rem;
+  font-family: inherit;
+  font-size: 1.15rem;
+  text-align: start;
+  background: var(--cream);
+  color: var(--black);
+  border: 4px solid var(--black);
+  border-radius: 0;
+  box-shadow: 8px 8px 0 var(--near-black); /* צל קשיח, בלי blur */
+}
+.topic-input::placeholder { color: var(--near-black); opacity: 0.6; }
+.topic-input:focus { outline: none; background: #fffdf0; box-shadow: 8px 8px 0 var(--pink); }
+
+/* ספינר — ריבוע פיקסלי שמסתובב בקפיצות (8-bit), לא עיגול חלק */
+#loading-screen { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.spinner {
+  inline-size: 48px;
+  block-size: 48px;
+  background: var(--yellow);
+  border: 4px solid var(--black);
+  box-shadow: 6px 6px 0 var(--teal);
+  animation: spin 1s steps(8) infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { color: var(--black); font-weight: 700; text-align: center; }
+
+/* תוצאות — כל קלף הוא "מסך" עם מסגרת שחורה עבה וצל קשיח */
+.results-title {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-block-end: 1.75rem;
+  display: inline-block;
+  background: var(--yellow);
+  border: 4px solid var(--black);
+  box-shadow: 6px 6px 0 var(--near-black);
+  padding-block: 0.5rem;
+  padding-inline: 1rem;
+}
+#results-screen { display: flex; flex-direction: column; align-items: center; }
+.cards { inline-size: 100%; display: flex; flex-direction: column; gap: 1.5rem; }
+.card {
+  background: var(--cream);
+  border: 4px solid var(--black);
+  border-radius: 0;
+  box-shadow: 8px 8px 0 var(--near-black);
+  padding: 1.25rem;
+}
+/* רצועת כותרת צבעונית לכל סוכן — ניגוד גבוה */
+.card-head {
+  display: flex; align-items: center; gap: 0.6rem;
+  margin-block-end: 1rem;
+  margin-inline: -1.25rem;
+  margin-block-start: -1.25rem;
+  padding: 0.6rem 1.25rem;
+  border-block-end: 4px solid var(--black);
+}
+.card-head .icon { font-size: 1.4rem; }
+.card-head .name { font-weight: 700; font-size: 1.1rem; }
+/* צבע רצועה לכל סוכן מהפלטה */
+.card[data-agent="chen"]  .card-head { background: var(--teal); }
+.card[data-agent="yael"]  .card-head { background: var(--pink); color: var(--cream); }
+.card[data-agent="yuval"] .card-head { background: var(--yellow); }
+.card[data-agent="guy"]   .card-head { background: var(--yellow-soft); }
+.card[data-agent="final"] .card-head { background: var(--black); color: var(--cream); }
+
+.card-body { white-space: pre-wrap; line-height: 1.65; }
+.card-images { display: flex; flex-wrap: wrap; gap: 1rem; }
+.card-images img {
+  max-inline-size: 240px;
+  border: 4px solid var(--black);
+  box-shadow: 5px 5px 0 var(--near-black);
+}
+.final-frame {
+  inline-size: 100%;
+  block-size: 600px;
+  border: 4px solid var(--black);
+  background: #fff;
+}
+
+/* כפתור START אפור בסגנון רטרו */
+.restart {
+  display: block;
+  margin-block-start: 1.75rem;
+  margin-inline: auto;
+  padding-block: 0.7rem;
+  padding-inline: 1.75rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--gray);
+  color: var(--black);
+  border: 4px solid var(--black);
+  border-radius: 0;
+  box-shadow: 5px 5px 0 var(--near-black);
+  cursor: pointer;
+}
+.restart:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--near-black); }
+
+.error-text {
+  text-align: center;
+  font-weight: 700;
+  background: var(--pink);
+  color: var(--cream);
+  border: 4px solid var(--black);
+  box-shadow: 6px 6px 0 var(--near-black);
+  padding: 1rem;
+}
+
+@media (max-width: 768px) {
+  .results-title { font-size: 1.2rem; }
+  .card-images img { max-inline-size: 100%; }
+  .final-frame { block-size: 420px; }
+  .card, .topic-input { box-shadow: 5px 5px 0 var(--near-black); }
+}
