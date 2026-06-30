@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ראובן — מנוע התוכן</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- צורות גיאומטריות דקורטיביות (שפת Binary Code) -->
+  <div class="deco deco-half-circle" aria-hidden="true"></div>
+  <div class="deco deco-arc" aria-hidden="true"></div>
+  <div class="deco deco-square" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <!-- מסך קלט -->
+    <section id="input-screen" class="screen">
+      <form id="topic-form" class="topic-form" autocomplete="off">
+        <input
+          id="topic-input"
+          name="topic"
+          type="text"
+          class="topic-input"
+          placeholder="הקלד את נושא המחקר שלך"
+          aria-label="נושא המחקר"
+          required
+        />
+      </form>
+    </section>
+
+    <!-- מסך המתנה -->
+    <section id="loading-screen" class="screen hidden">
+      <div class="spinner" role="status" aria-live="polite"></div>
+      <p class="loading-text">ראובן והצוות עובדים על "<span id="loading-topic"></span>"…</p>
+    </section>
+
+    <!-- מסך תוצאות -->
+    <section id="results-screen" class="screen hidden">
+      <h1 class="results-title">תוצרי הצוות: <span id="results-topic"></span></h1>
+      <div id="cards" class="cards"></div>
+      <button id="restart" class="restart">נושא חדש</button>
+    </section>
+
+    <!-- מסך שגיאה -->
+    <section id="error-screen" class="screen hidden">
+      <p class="error-text">משהו השתבש: <span id="error-message"></span></p>
+      <button id="error-restart" class="restart">נסה שוב</button>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
